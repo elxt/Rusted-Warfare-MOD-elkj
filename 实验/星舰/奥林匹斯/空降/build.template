@@ -1,0 +1,28 @@
+[core]
+copyFrom: IGNORE
+@global ttt: builder
+name: 奥林匹斯建造-${ttt}
+displayText:${ttt}
+tags: 奥林匹斯建造
+showInEditor:false
+selfBuildRate:0s
+isUnrepairableUnit:true
+canNotBeGivenOrdersByPlayer:true
+canNotBeDamaged:true
+canNotBeDirectlyAttacked:true
+[hiddenAction_c]
+autoTrigger:if self.height==0
+convertTo:${ttt}
+[hiddenAction_ccc]
+autoTriggerOnEvent:created
+sendMessageTo:customTarget1
+sendMessageWithTags:build
+[attack]
+canAttack:0
+[movement]
+startingHeightOffset:3000
+[ai]
+buildPriority: 100
+disableUse:false
+noneGlobalExtraPriority:100
+noneInBaseExtraPriority:100

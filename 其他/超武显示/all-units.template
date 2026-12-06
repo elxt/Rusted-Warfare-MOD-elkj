@@ -1,0 +1,50 @@
+#超武显示
+[core]
+@global team:0
+name: 超武显示${team}
+tags: 超武显示
+class: CustomUnitMetadata
+price: 0
+maxHp: -1
+mass: 0
+techLevel: 1
+buildSpeed: 1
+availableInDemo: false
+
+radius: 0
+isBio: false
+softCollisionOnAll: 0
+
+fogOfWarSightRange: 10
+isUnselectable: true
+canNotBeDirectlyAttacked: true
+canNotBeDamaged:true
+showOnMinimapToEnemies:false
+showInEditor:false
+stayNeutral:true
+showOnMinimap:false
+ignoreInUnitCapCalculation:true
+disableDeathOnZeroHp:true
+
+[hiddenAction_队伍]
+autoTrigger:true
+switchToTeam:${team-1}
+
+[hiddenAction_取消]
+autoTrigger:if numberOfUnitsInEnemyTeam(withTag="超级武器",lessThan=1,withinrange=60,incompleteBuildings=true)	
+deleteSelf:true
+
+[graphics]
+image:        none.png
+isVisibleToEnemies:false
+disableLowHpSmoke:true
+disableLowHpFire:true
+[attack]
+canAttack: false
+[movement]
+movementType: AIR
+targetHeight: 0
+targetHeightDrift: 0
+moveSpeed: 0
+maxTurnSpeed: 0
+moveSlidingDir:  0

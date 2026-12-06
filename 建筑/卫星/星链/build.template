@@ -1,0 +1,17 @@
+[core]
+copyFrom: IGNORE
+@global ttt: builder
+name: 星链卫星建造-${ttt}
+displayText:${ttt}
+tags: 星链卫星建造
+showInEditor:false
+[hiddenAction_c]
+autoTriggerOnEvent:created
+convertTo:${ttt}
+[placementRule_1]
+searchTags:信号屏蔽器
+maxCount:0
+searchTeam:enemy
+searchDistance:1000
+excludeIncompleteBuildings:true
+cannotPlaceMessage:无信号

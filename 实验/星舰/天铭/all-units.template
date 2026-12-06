@@ -1,0 +1,21 @@
+
+[global_resource_lab]
+displayName:实验点数
+displayColor:#000FFF
+iconImage: ROOT:shared/foot.png
+hidden:false
+displayRoundedDown:true
+
+[global_resource_WX]
+displayName:可用卫星
+displayColor:#FFFFFF
+iconImage: ROOT:shared/nano_turret.png
+hidden:false
+displayRoundedDown:true
+
+[global_resource_暗物质]
+displayName:暗物质
+displayColor:#000000
+#iconImage: ROOT:shared/lighting_charge2.png
+hidden:false
+displayRoundedDown:true

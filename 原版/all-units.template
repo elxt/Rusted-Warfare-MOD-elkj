@@ -1,0 +1,3 @@
+[core]
+copyFrom:ROOT:all-units.template
+overrideAndReplace: ${core.name}

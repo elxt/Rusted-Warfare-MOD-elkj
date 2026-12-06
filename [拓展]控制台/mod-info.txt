@@ -1,0 +1,4 @@
+[mod]
+title: [拓展]控制台
+description: 其它拓展的前置\n必须安装
+minVersion: v1.15

@@ -1,0 +1,152 @@
+[core]
+#copyFrom:ai-units.template
+strictLevel: 0
+price: 0
+maxHp: 0
+mass: 0
+techLevel: 1
+buildSpeed: 1
+radius: 0
+fogOfWarSightRange: 0
+isUnselectable: true
+canNotBeDirectlyAttacked: true
+canNotBeDamaged:true
+disableDeathOnZeroHp:true
+disableAllUnitCollisions:true
+showOnMinimap:false
+showInEditor:false
+ignoreInUnitCapCalculation:true
+autoTriggerCooldownTime_allowDangerousHighCPU:true
+tags: ${core.name}
+defineUnitMemory:float team
+[hiddenAction_player]
+autoTrigger:if not self.isControlledByAI()
+alsoTriggerAction:全局功能-删除
+[hiddenAction_created]
+autoTriggerOnEvent:created
+setUnitMemory:team=self.teamId()
+[hiddenAction_destroyed]
+autoTriggerOnEvent:destroyed
+spawnUnits:${core.name}
+[hiddenAction_teamChanged]
+autoTriggerOnEvent:teamChanged
+switchToTeam:memory.team
+[hiddenAction_defeated]
+autoTrigger:if self.teamDefeatedTech()
+alsoTriggerAction:全局功能-删除
+[hiddenAction_全局功能-删除]
+convertTo:del
+deleteSelf:true
+[graphics]
+total_frames: 1
+image:        image.png
+isVisibleToEnemies:false
+disableLowHpFire:true
+disableLowHpSmoke:true
+showTransportBar:false
+showHealthBar:false
+showEnergyBar:false
+showShieldBar:false
+showQueueBar:false
+icon_zoomed_out_neverShow:true
+[attack]
+canAttack: false
+[movement]
+movementType: AIR
+targetHeight: 0
+targetHeightDrift: 0
+moveSpeed: 0
+maxTurnSpeed: 0
+
+[resource_aiDifficulty]
+hidden:true
+
+###全局资源###
+[global_resource_lab]
+displayName:实验点数
+displayColor:#000FFF
+iconImage: ROOT:shared/foot.png
+hidden:false
+displayRoundedDown:true
+
+[global_resource_WX]
+displayName:可用卫星
+displayColor:#FFFFFF
+iconImage: ROOT:shared/nano_turret.png
+hidden:false
+displayRoundedDown:true
+
+[global_resource_能源]
+displayName:能源
+displayColor:#00FFFF
+iconImage: ROOT:shared/lighting_charge2.png
+hidden:false
+displayRoundedDown:true
+
+[global_resource_暗物质]
+displayName:暗物质
+displayColor:#000000
+#iconImage: ROOT:shared/lighting_charge2.png
+hidden:false
+displayRoundedDown:true
+
+[global_resource_空投科技]
+displayName:空投科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_超时空传送科技]
+displayName:超时空传送科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_落日火炮科技]
+displayName:落日火炮科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_卫星科技]
+displayName:卫星科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_星舰科技]
+displayName:星舰科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_泰坦科技]
+displayName:泰坦科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_升级科技]
+displayName:升级科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_反星舰炮科技]
+displayName:反星舰炮科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_硬币]
+displayName:投币之神的祝福
+displayColor:#FF88FF
+iconImage: ROOT:shared/投币之神的祝福.png
+hidden:false
+displayRoundedDown:true
+
+[global_resource_寰宇能量]
+displayName:寰宇能量
+displayColor:#00FFFF
+iconImage: ROOT:shared/World.png
+hidden:false
+displayRoundedDown:true
+
+[global_resource_改装点数]
+displayName:改装点数
+displayColor:#44AAFF
+hidden:false
+displayRoundedDown:true
+displayPos:3
