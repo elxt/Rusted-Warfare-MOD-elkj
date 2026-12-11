@@ -1,0 +1,263 @@
+[core]
+#strictLevel:1 = Error on repeated keys, and missing build links
+strictLevel: 0
+
+tags: 单位, ${core.name}, 建筑${core.isBuilding}
+
+fogOfWarSightRange:${((core.isBuilding+1)%2)*int(attack.maxAttackRange/20+5)+core.isBuilding*int(attack.maxAttackRange/20+10)}
+fogOfWarSightRangeWhileNotBuilt:${((core.isBuilding+1)%2)*5+core.isBuilding*10}
+
+maxHp: 0
+selfRegenRate: 0
+maxShield: 0
+shieldRegen: 0
+mass: 0
+
+[graphics]
+teamColorsOnTurret:true
+
+[movement]
+joinsGroupFormations:false
+moveSpeed:0
+maxTurnSpeed:0
+
+###中毒debuff###
+[comment__]
+'[hiddenAction_中毒debuff]
+autoTrigger:if self.resource(type="中毒",greaterThan=0)
+addResources:中毒=-1, hp=-20
+spawnEffects:CUSTOM:中毒
+
+'[resource_中毒]
+displayName:中毒
+displayRoundedDown:true
+hidden:false
+
+'[effect_中毒]
+priority:veryhigh
+image: ROOT:shared/glow_green.png
+life: 40
+fadeOut: true
+attachedToUnit: true
+scaleFrom: 1
+scaleTo: 3
+alpha: 0.8
+drawUnderUnits:false
+
+###全局资源###
+[global_resource_lab]
+displayName:实验点数
+displayColor:#000FFF
+iconImage: ROOT:shared/foot.png
+hidden:false
+displayRoundedDown:true
+displayPos:1
+
+[global_resource_WX]
+displayName:可用卫星
+displayColor:#FFFFFF
+iconImage: ROOT:shared/nano_turret.png
+hidden:false
+displayRoundedDown:true
+displayPos:2
+
+[global_resource_改装点数]
+displayName:改装点数
+displayColor:#44AAFF
+hidden:false
+displayRoundedDown:true
+displayPos:3
+
+[global_resource_暗物质]
+displayName:暗物质
+displayColor:#000000
+#iconImage: ROOT:shared/lighting_charge2.png
+hidden:false
+displayRoundedDown:true
+displayPos:4
+
+[global_resource_空投科技]
+displayName:空投科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_超时空传送科技]
+displayName:超时空传送科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_落日火炮科技]
+displayName:落日火炮科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_卫星科技]
+displayName:卫星科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_星舰科技]
+displayName:星舰科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_泰坦科技]
+displayName:泰坦科技
+displayColor:#FFFFFF
+hidden:true
+
+[comment_global_resource_升级科技]
+displayName:升级科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_反星舰炮科技]
+displayName:反星舰炮科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_黑洞发生器科技]
+displayName:黑洞发生器科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_矿物精炼科技]
+displayName:矿物精炼科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_高级矿物精炼科技]
+displayName:高级矿物精炼科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_柏林防空塔科技]
+displayName:柏林防空塔科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_沃登克里弗塔科技]
+displayName:沃登克里弗塔科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_加成科技]
+displayName:加成科技
+displayColor:#FFFFFF
+hidden:true
+
+[global_resource_寰宇能量]
+displayName:寰宇能量
+displayColor:#00FFFF
+iconImage: ROOT:shared/World.png
+hidden:false
+displayRoundedDown:true
+displayPos:5
+
+#AI
+[core]
+@global aiNonSupport:true
+
+[ai]
+disableUse:${aiNonSupport}
+
+[resource_aiDifficulty]
+hidden:true
+
+[core]
+isBuilding:0
+
+[attack]
+canAttack: false
+canAttackFlyingUnits: false
+canAttackLandUnits:   false
+canAttackUnderwaterUnits: false
+maxAttackRange:0
+
+[hiddenAction_创建守护节点]
+requireConditional:if self.resource.aiDifficulty>=199 and (${core.isBuilding}==1) and nearestUnit(withinRange=600,withTag='守护节点',relation='own')==null
+spawnUnits:守护节点
+
+[hiddenAction_ai初始化00000]
+autoTriggerOnEvent:created
+requireConditional:if self.isControlledByAI and customTarget1!=null
+addResourcesScaledByAIHandicaps:aiDifficulty=100
+addResources:aiDifficulty=60
+
+[hiddenAction_ai给我爆！]
+requireConditional:if str(customTarget1)!=str(null) and (self.tags(includes='ai属性加强')==false)
+setUnitStats:nanoFactorySpeed=select(self.resource.aiDifficulty>=199,select(self.resource.aiDifficulty>=429,4,2),1)
+temporarilyAddTags:ai属性加强
+
+[hiddenAction_aiTrigger]
+autoTrigger:if self.isControlledByAI
+alsoTriggerAction:创建守护节点,ai给我爆！
+
+[template_action_convertTo]
+alsoTriggerAction:ai给我爆！
+
+#升级科技
+[action_升级效果触发]
+autoTriggerOnEvent:created
+requireConditional:if self.resource.加成科技>0 and ${core.maxHp>2}
+isVisible:if self.resource.加成科技>0
+buildSpeed:1
+addActionCooldownTime:1s
+allowMultipleInQueue:1
+alwaysSinglePress:1
+text:应用升级效果
+description:"""总览：
+\n血量上限：+%{self.resource.SJ_all_hp_add},*%{(1+self.resource.SJ_all_hp_multiple)*100}%
+\n血量回复：+%{self.resource.SJ_all_hpregen_add*60}/s,*%{(1+self.resource.SJ_all_hpregen_multiple)*100}%
+\n护盾上限：+%{self.resource.SJ_all_shield_add},*%{(1+self.resource.SJ_all_shield_multiple)*100}%
+\n护盾回复：+%{self.resource.SJ_all_shieldregen_add*60}/s,*%{(1+self.resource.SJ_all_shieldregen_multiple)*100}%
+\n护甲：+%{self.resource.SJ_all_armour_add}
+\n伤害：*%{(1+self.resource.SJ_all_damage_multiple)*100}%
+\n攻击距离：+%{self.resource.SJ_all_range_add},*%{(1+self.resource.SJ_all_range_multiple)*100}%
+\n射速：*%{(1+self.resource.SJ_all_shootdelay_multiple)*100}%
+\n移速：*%{(1+self.resource.SJ_all_speed_multiple)*100}%
+"""
+setUnitStats:"""
+maxHp=(${core.maxHp}+self.resource.SJ_all_hp_add)*(1+self.resource.SJ_all_hp_multiple),
+hp=select(self.timeAlive<0.5,(${core.maxHp}+self.resource.SJ_all_hp_add)*(1+self.resource.SJ_all_hp_multiple),self.hp),
+maxShield=(${core.maxShield}+self.resource.SJ_all_shield_add)*(1+self.resource.SJ_all_shield_multiple),
+shield=select(self.timeAlive<0.5,(${core.maxShield}+self.resource.SJ_all_shield_add)*(1+self.resource.SJ_all_shield_multiple),self.shield),
+selfRegenRate=(${core.selfRegenRate}+self.resource.SJ_all_hpregen_add)*(1+self.resource.SJ_all_hpregen_multiple),
+shieldRegen=(${core.shieldRegen}+self.resource.SJ_all_shieldregen_add)*(1+self.resource.SJ_all_shieldregen_multiple),
+shootDamageMultiplier=1+self.resource.SJ_all_damage_multiple,
+shootDelayMultiplier=1+self.resource.SJ_all_shootdelay_multiple,
+moveSpeed=${movement.moveSpeed}*(1+self.resource.SJ_all_speed_multiple),
+maxTurnSpeed=${movement.maxTurnSpeed}*(1+self.resource.SJ_all_speed_multiple),
+armour=self.resource.SJ_all_armour_add,
+maxAttackRange=(${attack.maxAttackRange}+self.resource.SJ_all_range_add)*(1+self.resource.SJ_all_range_multiple)
+"""
+pos:999999.99
+
+[global_resource_SJ_all_hp_add]
+hidden:true
+[global_resource_SJ_all_shield_add]
+hidden:true
+[global_resource_SJ_all_armour_add]
+hidden:true
+[global_resource_SJ_all_hpregen_add]
+hidden:true
+[global_resource_SJ_all_shieldregen_add]
+hidden:true
+[global_resource_SJ_all_range_add]
+hidden:true
+[global_resource_SJ_all_hp_multiple]
+hidden:true
+[global_resource_SJ_all_shield_multiple]
+hidden:true
+[global_resource_SJ_all_hpregen_multiple]
+hidden:true
+[global_resource_SJ_all_shieldregen_multiple]
+hidden:true
+[global_resource_SJ_all_damage_multiple]
+hidden:true
+[global_resource_SJ_all_shootdelay_multiple]
+hidden:true
+[global_resource_SJ_all_speed_multiple]
+hidden:true
+[global_resource_SJ_all_range_multiple]
+hidden:true

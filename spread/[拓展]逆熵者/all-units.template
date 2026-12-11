@@ -1,0 +1,32 @@
+[core]
+tags: 单位, 逆熵者, ${core.name}, 星舰
+displayText: [逆熵者]
+displayDescription: <<<暂无公开资料>>>
+showInEditor:false
+price:0
+mass:100000000
+@memory 攻击:number[]
+canNotBeGivenOrdersByPlayer:true
+armour:${2^31-1}
+armourMinDamageToKeep:2000
+
+[action_攻击初始化]
+autoTriggerOnEvent:created
+setUnitMemory:"""
+攻击[0]=select(${attack.canAttack}==true,1,0),
+攻击[1]=select(${attack.canAttackFlyingUnits}==true,1,0),
+攻击[2]=select(${attack.canAttackLandUnits}==true,1,0),
+攻击[3]=select(${attack.canAttackUnderwaterUnits}==true,1,0)
+"""
+[graphics]
+icon_zoomed_out:ROOT:[拓展]逆熵者/zoom_icon.png
+[attack]
+canAttack:false
+canAttackFlyingUnits:false
+canAttackLandUnits:false
+canAttackUnderwaterUnits:false
+shootDelay:60
+maxAttackRange:0
+turretTurnSpeed:1
+[movement]
+slowDeathFall: true

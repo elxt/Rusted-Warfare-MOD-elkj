@@ -1,0 +1,13 @@
+[mod]
+title: 二楼科技V7.7
+description: """作者：二楼下图
+\nQQ群号：977401541
+\n更新日志V7.7-20261206：
+\n修复ai不能建造星舰的bug
+\n提升ai侵略性，减少ai爆兵量
+\n削弱智控机甲
+\n星舰信标现在可以继续建造
+\n......
+"""
+minVersion: v1.15
+#modLoader:ModLoader.py

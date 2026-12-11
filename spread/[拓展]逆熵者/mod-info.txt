@@ -1,0 +1,4 @@
+[mod]
+title: [拓展]逆熵者
+description: <<<暂无公开资料>>>
+minVersion: v1.15
