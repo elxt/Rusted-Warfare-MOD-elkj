@@ -2,7 +2,7 @@
   "latestVersion": 780,
   "forceToUpgrade": false,
   "forceToUpgradeNeedVersion": true,
-  "forceToUpgradeVersion": 0,
+  "forceToUpgradeVersion": [0],
   "upgradeLink":"https://v4.gh-proxy.org/https://github.com/elxt/Rusted-Warfare-MOD-elkj/releases/download/v7.7/elkj_v7.7_release.APK",
   "officialWebsite": "https://link3.cc/elxt",
   "notice_title":"测试公告",
