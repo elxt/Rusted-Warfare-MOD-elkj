@@ -1,16 +1,16 @@
 {
-  "latestVersion": 780,
+  "latestVersion": 790,
   "forceToUpgrade": false,
   "forceToUpgradeNeedVersion": false,
   "forceToUpgradeVersion": [0],
   "upgradeLink": "https://link3.cc/elxt",
   "officialWebsite": "https://link3.cc/elxt",
-  "notice_title":"公告-20261225",
-  "notice_content":"v7.8版本已发布，7723上下载的可以去更新\n去官网可以找Q群",
+  "notice_title":"公告-20261230",
+  "notice_content":"v7.9版本已发布\n去官网可以找Q群",
   "challengeEnable":false,
   "challengeMapVersion":2026,
-  "challengeMapDownload":"https://v4.gh-proxy.org/https://github.com/elxt/Rusted-Warfare-MOD-elkj/releases/download/v7.7/elkj_v7.7_release.rwmod",
+  "challengeMapDownload":"",
   "isServerOnline":false,
   "officialServerIP":"127.0.0.1:5123",
-  "serverOfflineNotice":"匹配服务器将于12月30日晚进行测试"
+  "serverOfflineNotice":"匹配服务器将于12月30日晚22:00进行测试"
 }
