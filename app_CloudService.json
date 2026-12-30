@@ -10,7 +10,7 @@
   "challengeEnable":false,
   "challengeMapVersion":2026,
   "challengeMapDownload":"",
-  "isServerOnline":false,
+  "isServerOnline":true,
   "officialServerIP":"47.115.132.32:5123",
   "serverOfflineNotice":"匹配服务器将于12月30日晚22:00进行测试"
 }
