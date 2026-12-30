@@ -1,0 +1,60 @@
+[core]
+@global prize:credits=1000
+@global rate:10
+@global name:默认
+#单位秒
+name: 掉落物-${name}
+tags: 掉落物, 掉落物-${name}
+price:${prize}
+maxHp:6000
+mass:9000
+footprint: 0,0,0,0
+constructionFootprint: 0,0,0,0
+radius: 12
+isBuilding: true
+stayNeutral: true
+createNeutral: true
+resourceRate: ${core.maxHp/(60*rate)}
+resourceMaxConcurrentReclaimingThis:1
+#限制1回收
+showInEditor:false
+[graphics]
+imageScale:0.9
+image:crate.png
+image_shadow:NONE
+[attack]
+canAttack:false
+canAttackFlyingUnits:false
+canAttackLandUnits:false
+canAttackUnderwaterUnits:false
+maxAttackRange: 0
+[movement]
+movementType:NONE
+###全局资源###
+[global_resource_lab]
+displayName:实验点数
+displayColor:#000FFF
+iconImage: ROOT:shared/foot.png
+hidden:false
+displayRoundedDown:true
+displayPos:1
+[global_resource_WX]
+displayName:可用卫星
+displayColor:#FFFFFF
+iconImage: ROOT:shared/nano_turret.png
+hidden:false
+displayRoundedDown:true
+displayPos:2
+[global_resource_改装点数]
+displayName:改装点数
+displayColor:#44AAFF
+hidden:false
+displayRoundedDown:true
+displayPos:3
+[global_resource_暗物质]
+displayName:暗物质
+displayColor:#000000
+#iconImage: ROOT:shared/lighting_charge2.png
+hidden:false
+displayRoundedDown:true
+displayPos:4

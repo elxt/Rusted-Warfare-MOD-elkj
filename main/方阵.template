@@ -1,0 +1,243 @@
+[core]
+#注:
+#该代码原先由不知名(深渊星辰人拓作者)开发
+#现代码由幻汐调整以后做成模板发出,使用前可以在模组简介上加个名字(不加也没事)
+@memory Link_unit: unit[]
+@memory Link_other: float[]
+@memory Link_leader: unit
+#autoTriggerCooldownTime:0.1s
+@global MNQ: int(squareRoot(eventData("UQ",type="float") + 1))
+@global ADD_V: 1
+@global U_DR: 2
+[turret_选取链接]
+x:0
+y:0
+canShoot:false
+invisible:true
+limitingRange:10000
+projectile:选取
+[projectile_选取]
+invisible:true
+instant:true
+directDamage:0
+life:1
+targetGround:true
+explodeEffect:none
+#这模块可用可不用，就是一个开关↓
+[action_开阵型模块]
+text:开启阵型模块
+displayType:infoOnly
+pos:99.8
+buildSpeed:0s
+isVisible: if not self.tags(includes='阵型模块')
+alwaysSinglePress: true
+highPriorityQueue:true
+temporarilyAddTags:阵型模块
+[action_关阵型模块]
+text:关闭阵型模块
+displayType:infoOnly
+pos:99.9
+buildSpeed:0s
+isVisible: if self.tags(includes='阵型模块')
+alwaysSinglePress: true
+highPriorityQueue:true
+temporarilyRemoveTags:阵型模块
+isGuiBlinking:true
+#↑
+[template_行动模板]
+@define sort_group = 0
+@define sort_number = 0
+displayType:infoOnlyNoBox
+isVisible:if self.tags(includes='阵型模块')
+pos:100
+[decal_范围显示]
+onlyTeam:any
+onlyWhileAlive:true
+isVisible:false
+#${attack.canAttack}
+layer:beforeBody
+basePosition:self
+image:ROOT:-特殊模板-/射程.png
+imageScale:${attack.maxAttackRange} / 1024
+alwaysStartDirAtZero:true
+[action_链接]
+@define sort_group = 0
+@define sort_number = 1
+@define hotkey = thisActionTarget.nearestUnit(withinRange=100,relation='any')
+#↑可以连接敌对与中立
+text:链接
+description:链接单位
+fireTurretXAtGround:选取链接
+sendMessageTo:${hotkey}
+sendMessageWithData:radius_size = ${core.radius}
+sendMessageWithTags:单位链接
+setUnitMemory:Link_leader = ${hotkey}
+buildSpeed:0
+alsoTriggerAction:清空成员
+@copyFromSection:template_行动模板
+[hiddenAction_链接成功]
+autoTriggerOnEvent:newMessage(withTag="单位链接")
+requireConditional:if eventSource != self
+setUnitMemory:Link_unit[memory.Link_unit.size] = eventSource, Link_other[0] = max(eventData("radius_size",type="float"), memory.Link_other[0])
+[hiddenAction_清空成员]
+setUnitMemory:Link_unit = null, Link_other[0] = ${core.radius}
+[hiddenAction_解除链接并清空]
+setUnitMemory:Link_unit = null, Link_other[0] = ${core.radius}, Link_leader = null
+[action_删除链接]
+@define sort_group: 0
+@define sort_number: 2
+text:删除链接
+description:删除链接，同时从领队移除自己并清空自己的成员
+sendMessageTo:memory.Link_leader
+sendMessageWithTags:移除成员
+buildSpeed:0
+alsoTriggerAction:解除链接并清空
+@copyFromSection:template_行动模板
+[action_改变队列2]
+@define sort_group: 0
+@define sort_number: 3
+text:切换方形朝向
+description:切换方形朝向\n- 当前：%{select(memory.Link_other[2] == 0, "随移动方向", "世界轴对齐")}
+setUnitMemory:Link_other[2] = (memory.Link_other[2] + 1) % 2
+buildSpeed:0
+@copyFromSection:template_行动模板
+[action_改变队列3]
+@define sort_group: 0
+@define sort_number: 4
+text:增加列队间隔
+description:增加列队间隔\n-当前间隔%{memory.Link_other[10] + 1.2}倍
+setUnitMemory:Link_other[10] = memory.Link_other[10] + 1
+buildSpeed:0
+@copyFromSection:template_行动模板
+[action_改变队列4]
+@define sort_group: 0
+@define sort_number: 5
+text:减少列队间隔
+description:减少列队间隔\n-当前间隔%{memory.Link_other[10] + 1.2}倍
+setUnitMemory:Link_other[10] = max(memory.Link_other[10] - 1, 0)
+buildSpeed:0
+@copyFromSection:template_行动模板
+[action_改变队列5]
+@define sort_group: 0
+@define sort_number: 6
+text:%{select(memory.Link_other[11] == 0 , "限制" , "开放")}移动角度
+description:%{select(memory.Link_other[11] == 0 , "限制" , "开放")}移动角度
+setUnitMemory:Link_other[11] = (memory.Link_other[11] + 1) % 2
+buildSpeed:0
+@copyFromSection:template_行动模板
+[hiddenAction_Linkunit_move]
+autoTriggerOnEvent:newWaypointGivenByPlayer
+requireConditional:if memory.Link_unit.size > 0 and not self.hasActiveWaypoint(type='patrol')
+alsoTriggerAction:Linkunit_move2
+alsoTriggerActionRepeat:memory.Link_unit.size
+shrinkArrays:Link_unit
+[hiddenAction_Linkunit_move2]
+sendMessageTo:memory.Link_unit[index]
+sendMessageWithData:"""
+PC=activeWaypointTarget,
+RA=select(memory.Link_other[11] == 0 , directionBetween(self, activeWaypointTarget) , memory.Link_other[12]),
+DC=index + ${ADD_V},
+UQ=memory.Link_unit.size,
+RAD_S=memory.Link_other[0] * ${U_DR},
+FOF=memory.Link_other[2],
+M=select(self.hasActiveWaypoint(type='attack'), 1,
+  select(self.hasActiveWaypoint(type='guard'), 4,
+  select(self.hasActiveWaypoint(type='attackMove'), 2, 0))),
+U_S=memory.Link_other[10]+1.2
+"""
+setUnitMemory:Link_other[12]=select(memory.Link_other[11]==0,directionBetween(self,activeWaypointTarget),memory.Link_other[12])
+sendMessageWithTags:同步路径
+[hiddenAction_Linkunit_move3]
+autoTriggerOnEvent:newMessage(withTag="同步路径")
+alsoTriggerOrQueueActionWithTarget:eventSource
+alsoTriggerAction:方形列队,方形列队_攻击移动,方形列队_攻击,方形列队_保护
+[hiddenAction_移除成员]
+autoTriggerOnEvent:newMessage(withTag="移除成员")
+requireConditional:if eventSource!=self
+alsoTriggerAction:移除成员标记
+alsoTriggerActionRepeat:memory.Link_unit.size
+[hiddenAction_移除成员标记]
+requireConditional:if memory.Link_unit[index]==eventSource
+setUnitMemory:Link_unit[index]=null
+shrinkArrays:Link_unit
+[hiddenAction_Linkunit_patrol]
+autoTrigger: if memory.Link_unit.size>0 and self.hasActiveWaypoint(type='patrol')
+alsoTriggerAction:Linkunit_patrol_move
+alsoTriggerActionRepeat:memory.Link_unit.size
+shrinkArrays:Link_unit
+[hiddenAction_Linkunit_patrol_move]
+sendMessageTo:memory.Link_unit[index]
+sendMessageWithData:"""
+PC=select(self.isAttacking(), self.attacking, self),
+RA=select(memory.Link_other[11] == 0 , self.dir , memory.Link_other[12]),
+DC=index + ${ADD_V},
+UQ=memory.Link_unit.size,
+RAD_S=memory.Link_other[0] * ${U_DR},
+FOF=memory.Link_other[2],
+M=select(self.isAttacking(), 1, 3),
+U_S=memory.Link_other[10] + 1.2
+"""
+setUnitMemory:Link_other[12]=select(memory.Link_other[11]== 0,self.dir,memory.Link_other[12])
+sendMessageWithTags:同步路径
+[hiddenAction_方形列队]
+@define D:  eventData("DC",type="float")
+@define DS: eventData("RAD_S",type="float")
+@define R:  eventData("RA",type="float")
+@define P:  eventData("PC",type="unit")
+@define F:  eventData("FOF",type="float")
+@define U:  eventData("U_S",type="float")
+@define M:  eventData("M",type="float")
+requireConditional:if ${M}==0 or ${M}==3
+addWaypoint_type:move
+addWaypoint_target_fromReference:"""
+createMarker(
+    x=${P}.x, 
+    y=${P}.y, 
+    dir=select(
+        ${F} == 0 , 
+        select((${R} % 90) <= 0,select((${R} % 90) == 0,90,(${R} % 90) + 90),${R} % 90) , 
+        0
+    )
+).
+getOffsetRelative(
+    x= (select(
+        int(${D} / 2) != ${D} / 2,
+        ((${D} % ${MNQ}) + 1) / 2,
+        -((${D} % ${MNQ}) / 2)
+    )
+    + select(
+        int(select(
+            int(int(${D} / ${MNQ}) / 2) != int(${D} / ${MNQ}) / 2,
+            -(int(${D} / ${MNQ}) + 1) / 2,
+            (int(${D} / ${MNQ}) / 2)
+        ) / 2) != select(
+            int(int(${D} / ${MNQ}) / 2) != int(${D} / ${MNQ}) / 2,
+                -(int(${D} / ${MNQ}) + 1) / 2,
+                (int(${D} / ${MNQ}) / 2)
+        ) / 2,
+        0.5,
+        0
+    )
+    ) * ${DS} * ${U},
+    y= select(
+        int(int(${D} / ${MNQ}) / 2) != int(${D} / ${MNQ}) / 2,
+        -(int(${D} / ${MNQ}) + 1) / 2,
+        (int(${D} / ${MNQ}) / 2)
+    ) * ${DS} * ${U}
+)
+"""
+clearAllWaypoints:true
+[hiddenAction_方形列队_攻击移动]
+@copyFromSection:hiddenAction_方形列队
+requireConditional:if ${M}==2
+addWaypoint_type:attackMove
+[hiddenAction_方形列队_攻击]
+@copyFromSection:hiddenAction_方形列队
+requireConditional:if ${M}==1
+addWaypoint_type:attack
+addWaypoint_target_fromReference:${P}
+[hiddenAction_方形列队_保护]
+@copyFromSection:hiddenAction_方形列队
+requireConditional:if ${M}==4
+addWaypoint_type:guard
+addWaypoint_target_fromReference:${P}

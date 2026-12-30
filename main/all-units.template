@@ -191,6 +191,7 @@ temporarilyAddTags:ai属性加强
 
 [hiddenAction_aiTrigger]
 autoTrigger:if self.isControlledByAI
+requireConditional:if not self.globalTeamTags(includes="周挑战")
 alsoTriggerAction:创建守护节点,ai给我爆！
 
 [template_action_convertTo]
