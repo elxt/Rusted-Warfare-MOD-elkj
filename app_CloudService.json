@@ -6,11 +6,11 @@
   "upgradeLink": "https://link3.cc/elxt",
   "officialWebsite": "https://link3.cc/elxt",
   "notice_title":"公告-20261230-2",
-  "notice_content":"v7.9版本已发布\n去官网可以找Q群\n匹配服务器将于12月31日18:00~1月4日00:00进行测试",
+  "notice_content":"v7.9版本已发布\n去官网可以找Q群\n匹配服务器已开放",
   "challengeEnable":false,
   "challengeMapVersion":2026,
   "challengeMapDownload":"",
-  "isServerOnline":false,
+  "isServerOnline":true,
   "officialServerIP":"47.115.132.32:5123",
   "serverOfflineNotice":"匹配服务器将于12月31日18:00~1月4日00:00进行测试"
 }
